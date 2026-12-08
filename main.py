@@ -37,6 +37,12 @@ def check_line(text: str) -> None:
         raise ValueError(f"entry is {len(text)} chars, must be 1-{MAX_CHARS}")
     if text.count("\n") != 0:
         raise ValueError("entry must be a single line")
+    # Credibility guard: the hook must carry the real offer -- the $2 pot,
+    # the $1 top place and tonight's deadline -- so nothing it claims is
+    # invented and nothing the click would expose as a trick.
+    for fact in ("$2", "$1", "tonight"):
+        if fact not in text:
+            raise ValueError(f"entry must carry the honest fact {fact!r}")
 
 
 def main() -> None:
